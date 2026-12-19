@@ -33,6 +33,10 @@ Ask Claude to check system status, manage packages, configure services, transfer
 - **File transfers** — upload and download files (text and binary) between local and remote
 - **Security audits** — run audits, search findings across your fleet, remediate issues
 - **Task history & revert** — review what changed, inspect diffs, revert any task
+- **Scheduled tasks** — create, change, pause, delete or run recurring tasks by asking; Claude gets a preview to show you before saving a change, and a new schedule is read-only unless you ask for one that makes changes
+- **Findings and certificates** — mute or fix an audit finding, fix or re-check an exposure, renew or revoke a certificate; Claude gets a preview to show you before a mute, a fix or a certificate action
+- **Monitors and backups** — create, change, pause, delete or check a monitor; create, change, pause, delete or run a backup; Claude gets a preview to show you before a change or a backup run
+- **Servers** — approve a server waiting to join, rename or tag one, update its agent; Claude gets a preview to show you before each
 - **Cross-infrastructure search** — find agents by health/OS, search inventory, security findings and threats, user activity, SSH keys, sudo rules, certificates, monitors, backups, scheduled tasks, credentials, keystore, and hosting resources
 - **Zero inbound ports** — agents connect outbound only; no SSH, no open ports on your servers
 
@@ -146,7 +150,7 @@ Each skill imported into your account from the portal's catalog becomes one tool
 
 ## Discovery & Management Tools
 
-Beyond the skills, the portal gives Claude 32 built-in tools. A few only appear when they apply: `search_pki`, `search_monitors`, `search_backups`, `search_credentials` and `search_keystore` follow the optional features enabled on your account; the hosting tools appear once a hosting connector exists, and `cloud_action` only once a hosting connector has write mode on; on an account set to No LLM, `get_agent_skills`, `list_available_skills`, `answer_task` and `search_schedules` are hidden.
+Beyond the skills, the portal gives Claude 38 built-in tools. A few only appear when they apply: `search_pki`, `manage_certificate`, `search_monitors`, `manage_monitor`, `search_backups`, `manage_backup`, `search_credentials` and `search_keystore` follow the optional features enabled on your account; the hosting tools appear once a hosting connector exists, and `cloud_action` only once a hosting connector has write mode on and you hold the Hosting permission; `manage_schedule` needs the Schedules permission, `manage_certificate` the Certificates permission, `manage_monitor` the Monitors permission, `manage_backup` the Backups permission and `manage_agent` the Agents permission; on an account set to No LLM, `get_agent_skills`, `list_available_skills`, `answer_task`, `search_schedules` and `manage_schedule` are hidden.
 
 | Tool | Description |
 |------|-------------|
@@ -164,6 +168,12 @@ Beyond the skills, the portal gives Claude 32 built-in tools. A few only appear 
 | `search_pki` | Certificates ManageLM issues and renews |
 | `search_monitors` / `search_backups` | Monitors with their current status, backups with their last run |
 | `search_schedules` | Scheduled tasks with their last run and what it reported |
+| `manage_schedule` | Create, change, pause, delete or run a scheduled task (answers a preview before saving a change; run starts at once) |
+| `manage_security` | Mute or fix audit findings, fix or re-check exposures, on one server (answers a preview before a mute or a fix) |
+| `manage_certificate` | Renew, revoke, reactivate or delete a certificate ManageLM manages (answers a preview before each) |
+| `manage_monitor` | Create, change, pause, delete or check a monitor (answers a preview before a change; a check runs at once) |
+| `manage_backup` | Create, change, pause, delete or run a backup (answers a preview before each, a run included) |
+| `manage_agent` | Approve a server that asked to join, rename or tag one, or update its agent (answers a preview before each) |
 | `search_credentials` / `search_keystore` | Rotating credentials and keystore keys (metadata only) |
 | `list_connectors` / `search_cloud` / `get_cloud_info` | Hosting connectors and the resources they discover |
 | `cloud_action` | Start, stop, reboot or snapshot a VM (disruptive actions ask for confirmation) |
@@ -176,7 +186,7 @@ Beyond the skills, the portal gives Claude 32 built-in tools. A few only appear 
 ## Portal
 
 <p align="center">
-  <img src="assets/portal.png" alt="ManageLM Portal — server management, health monitoring, command history" width="700">
+  <img src="assets/portal.png" alt="ManageLM dashboard: fleet status, security issues, threats, vulnerabilities and compliance" width="700">
 </p>
 
 ## Self-Hosted
