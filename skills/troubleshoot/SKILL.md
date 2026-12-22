@@ -9,7 +9,7 @@ Work through these checks in order and stop when you find the cause.
 
 ## 1. Connection and sign-in
 
-- **Sign-in fails or tools answer "unauthorized"**: the sign-in did not complete, or the access was revoked (for example after the user reset their MCP credentials in Portal > Settings > MCP & API, or an admin revoked MCP access). Sign in again:
+- **Sign-in fails or tools answer "unauthorized"**: the sign-in did not complete, or the access was revoked (for example after the user reset their MCP credentials in Portal > Settings > Apps & API, or an admin revoked MCP access). Sign in again:
   - claude.ai and Cowork: in the ManageLM plugin's **Connectors** tab (or Customize > Connectors for a custom connector), disconnect `managelm` and connect it again.
   - Claude Code: run `/mcp`, select the ManageLM server (`plugin:managelm:managelm` when it comes from the plugin) and authenticate again.
 - **Forbidden from every tool** (portals older than 1.6.15 only; the list was removed in 1.6.15): the user may have an MCP / API Key IP whitelist in Portal > Settings > MCP & API. In claude.ai and Cowork, ManageLM is called from Anthropic's servers, so Anthropic's outbound IP addresses must be in that list. In Claude Code, the calls come from the user's own machine.
